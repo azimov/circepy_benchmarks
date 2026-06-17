@@ -1,0 +1,17 @@
+[project]
+name = "circepy-benchmarks"
+version = "0.1.0"
+description = "Standalone benchmarks for CircePy cohort generation performance"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "circepy>=0.1.0",
+    "ibis-framework>=6",
+    "pandas>=1.5",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+databricks = [
+    "ibis-framework[databricks]",
+]

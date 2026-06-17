@@ -1,0 +1,101 @@
+cohort_id,cohort_name
+14,Myalgia
+34,Hypertensive disorder or hypertensive complications
+43,Respiratory or pulmonary tuberculosis
+63,"Transverse myelitis or symptoms indexed on symptoms or diagnosis (1Ps, 0Era, 365W)"
+64,"Composite Flu-like symptoms fever, cough, malaise, fatigue, dyspnea, myalgia"
+78,Cardiac arrhythmia with inpatient admission
+95,Delirium
+134,Attention Deficit Hyperactivity Disorder indexed on diagnosis or treatment
+193,Jaundice or Itching
+195,Primary or malignant urothelial bladder cancer
+223,Posterior reversible encephalopathy syndrome PRES
+228,Severe Cutaneous Adverse Reaction SCAR (SJS+TEN+DRESS)
+229,Progressive multifocal leukoencephalopathy
+232,Paresthesia
+236,Idiopathic Peripheral Neuropathy
+246,Portal vein thrombosis
+248,Disseminated intravascular coagulation DIC in inpatient visit
+255,"Alzheimer's disease (based on Imfeld, 2013)"
+256,Facial Palsy lower motor neuron including Bells Palsy
+257,Emergency room visits or code
+263,Unstable Angina OR NSTEMI with inpatient admission
+264,Acute Hepatic Failure in persons with liver disease
+267,"Acute Kidney Injury AKI, in persons with chronic kidney disease"
+268,"Acute Kidney Injury AKI, in persons with NO chronic kidney disease"
+287,Transverse myelitis includes Myelitis Unspecified and neuromyelitis optica
+298,Urinary bleed events in persons without renal glomerular disease
+335,Anxiety or Fear
+343,Fecal Incontinence
+344,Doctors office or clinic visit without other overlapping visits
+371,Claudication Pain
+381,Skin Itching
+389,Peripheral Neuropathy or Neuritits
+401,Uterine Fibroids or benign uterine tumors
+404,"Ventricular Tachycardia, in an Inpatient or Emergency room setting"
+405,Atrial Fibrillation or Flutter
+412,"Transverse myelitis indexed on diagnosis (1Ps, 0Era, 365W)"
+417,Acute gastrointestinal bleeding events
+576,Bipolar disorder
+703,Aspartate aminotransferase (AST) elevated
+710,Cirrhosis of liver or its sequela
+715,Hepatic fibrosis
+720,Aplastic Anemia
+733,All events Drug Rash with Eosinophilia and Systemic Symptoms (DRESS)
+736,"All events of Acute Liver Injury, NO viral hepatitis or alcoholic hepatic failure"
+739,"Isolated Immune Thrombocytopenia (ITP), with a washout period of 365 days"
+743,Diabetic ketoacidosis identified during the inpatient or emergency room SNOMED concept
+749,Plaque Psoriasis
+757,Concomitant TNF - alpha Inhibitors and IL12_23 Inhibitors - GE 30D overlap
+764,Prostacyclin analogues and prostacyclin receptor agonists
+766,Right Heart Failure
+768,Sickle Cell Anemia
+785,Skin Burns
+810,Distant metastasis following colorectal cancer (wide)
+821,"Primary adenocarcinoma of the colon or rectum, MSI-L, MSI-indeterminate, MSS or pMMR, no surgery or oncological treatment"
+832,"Primary adenocarcinoma of colon MSI-L, MSI-indeterminate, MSS or pMMR, no surgery or oncological treatment"
+848,"Primary adenocarcinoma of rectum, no surgery or oncological treatment"
+852,Surgical wound infection (broad)
+876,"Cardiac Valve Surgery, adults, inpt stay, no ED"
+877,"Non-Emergent MNCS (age 18 or greater), post op Afib (parox)"
+890,Hypotension events
+891,Nausea events
+896,Abnormal weight loss events
+901,Persons with anemia
+992,Diabetic ketoacidosis with inpatient or ER visit
+1034,"All events of Respiratory syncytial virus infection, with 30 days washout"
+1053,New users of GLP-1 receptor antagonists nested in Type 2 diabetes mellitus
+1063,New users of Fluoroquinolone systemic nested in Acute Typical Pneumonia
+1067,New users of JAK inhibitors nested in Ulcerative colitis
+1076,Anaphylaxis
+1079,Encephalomyelitis
+1083,Immune Thrombocytopenia (ITP)
+1105,Clostridium difficile - first episode
+1219,Hyperlipidemia
+1231,Sickle Cell Crisis
+1280,Small Cell Lung Cancer
+1296,"Colectomy, adults"
+1297,"Cystectomy, adults"
+1305,"AAA repair, adults, post op new Afib"
+1306,"Lower Extremity Bypass, adults, post op new Afib"
+1307,"Carotid Endarterectomy, adults, post op new Afib"
+1316,Neutropenia or unspecified leukopenia
+1338,All events of binge eating disorder
+1346,All events of Attention-Deficit Hyperactivity Disorder
+1347,All events of Posttraumatic Stress Disorder
+1348,All events of Obsessive Compulsive Disorder
+1356,Opioid Use Disorder - treatment procedure
+1358,Alcohol Withdrawal - procedure
+1359,Alcohol Withdrawal
+1361,Alcohol detoxification
+1373,[P] Inhalant Use Disorder
+1374,[P] Tobacco and Nicotine Use Disorder - condition
+1398,[P] Terminal Palliative Care
+1405,[P] 12-Step Facilitation Behavioral Therapy
+1408,[P] Alcohol Use Screening
+1413,"[P] Screening, Brief Intervention, and Referral to Treatment (SBIRT)"
+1416,[P] Neglect of Roles or Social Impairment
+1424,[P] Opioid Acute intoxication
+1426,[P] Psychoactive Substances
+1431,[P] Ectopic Pregnancy
+1432,[P] Still birth

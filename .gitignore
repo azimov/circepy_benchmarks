@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# Benchmarks runtime output
+benchmark_output/
+eunomia_data/
+
+# Environment
+.env
+.venv/
+venv/
+
+# R
+renv/
+renv.lock
+.Rprofile
+.Renviron
+.RData
+.Rhistory
+*.Rout
+
+# Database files
+*.duckdb
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

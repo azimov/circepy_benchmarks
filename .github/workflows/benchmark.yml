@@ -1,0 +1,103 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      circepy-ref:
+        description: 'circepy git ref (branch/tag/commit) to benchmark'
+        required: false
+        default: 'develop'
+      sample-size:
+        description: 'Number of cohorts to sample'
+        required: false
+        default: '100'
+      seed:
+        description: 'Random seed for cohort sampling'
+        required: false
+        default: '64374'
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    env:
+      SAMPLE_SIZE: ${{ github.event.inputs.sample-size || '100' }}
+      SEED: ${{ github.event.inputs.seed || '64374' }}
+      CIRCEPY_REF: ${{ github.event.inputs.circepy-ref || 'develop' }}
+
+    steps:
+      - name: Checkout benchmarks repo
+        uses: actions/checkout@v4
+
+      - name: Checkout circepy (${{ env.CIRCEPY_REF }})
+        uses: actions/checkout@v4
+        with:
+          repository: azimov/circepy
+          ref: ${{ env.CIRCEPY_REF }}
+          path: circepy-source
+
+      # -- Python setup -----------------------------------------------------------------
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install circepy
+        run: pip install -e ./circepy-source
+
+      - name: Install benchmark Python deps
+        run: pip install ibis-framework pandas pyyaml
+
+      # -- R setup ----------------------------------------------------------------------
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.3'
+          use-public-rspm: true
+
+      - name: Install R system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev
+
+      - name: Install OHDSI R packages
+        run: |
+          Rscript -e '
+            install.packages(c("remotes", "dplyr"), repos = "https://cloud.r-project.org", quiet = TRUE)
+            remotes::install_github("OHDSI/Eunomia", quiet = TRUE)
+            remotes::install_github("OHDSI/DatabaseConnector", quiet = TRUE)
+            remotes::install_github("OHDSI/CohortGenerator", quiet = TRUE)
+            remotes::install_github("OHDSI/PhenotypeLibrary", quiet = TRUE)
+          '
+        timeout-minutes: 15
+
+      # -- Run benchmarks --------------------------------------------------------------
+      - name: Run R benchmark
+        run: |
+          Rscript benchmark_run_r.R \
+            --sample-size ${{ env.SAMPLE_SIZE }} \
+            --seed ${{ env.SEED }}
+
+      - name: Run Python benchmark
+        run: |
+          python benchmark_run_py.py \
+            --phenotype-dir benchmark_output/phenotype_jsons \
+            --sample-size ${{ env.SAMPLE_SIZE }} \
+            --seed ${{ env.SEED }}
+
+      - name: Analyze & compare results
+        run: python benchmark_analyze.py
+
+      # -- Upload artifacts -------------------------------------------------------------
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results-${{ github.sha }}
+          path: |
+            benchmark_output/*.csv
+            benchmark_output/phenotype_manifest.csv
+          retention-days: 30
